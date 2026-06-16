@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Feedback</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  margin: 0;
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #111827, #1f2937);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px;
+  position: fixed;
+  height: 100vh;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+}
+.sidebar h2 {
+  font-size: 22px;
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: bold;
+  color: #93c5fd;
+  letter-spacing: 1px;
+}
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin: 6px 0;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+.sidebar a i { margin-right: 10px; }
+.sidebar a:hover, .sidebar a.active {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: #fff;
+  transform: translateX(5px);
+}
+.logout-btn {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  border: none;
+  padding: 10px 20px;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  margin-top: auto;
+  text-align: center;
+}
+.logout-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #f87171, #b91c1c);
+}
+
+/* Main content */
+.main {
+  margin-left: 230px;
+  padding: 30px;
+  flex-grow: 1;
+}
+
+h1 { text-align: center; margin-bottom: 30px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 30px; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.05);}
+th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+th { background: #e5e7eb; }
+button { padding: 5px 10px; margin-right: 5px; cursor: pointer; border:none; border-radius:5px; font-weight:500; }
+button:hover { opacity:0.85; }
+.approved-section { background: #e0ffe0; padding: 15px; border-radius: 8px; box-shadow:0 4px 10px rgba(0,0,0,0.05); }
+.stars { color: gold; }
+
+@media (max-width:768px){
+  .sidebar{width:100%;height:auto;position:relative;flex-direction:row;justify-content:space-around;}
+  .main{margin-left:0;padding:20px;}
+  table{font-size:14px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fas fa-robot"></i> AI-Solutions</h2>
+  <a href="/admin_dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="{{ url_for('customer_inquiries') }}"><i class="fas fa-users"></i> Customer Inquiries</a>
+  <a href="#"><i class="fas fa-cogs"></i> Software Solutions</a>
+  <a href="{{ url_for('ad_events') }}"><i class="fas fa-calendar-alt"></i> Events</a>
+  <a href="{{ url_for('ad_gallery') }}"><i class="fas fa-image"></i> Gallery</a>
+  <a href="{{ url_for('ad_feedback') }}" class="active"><i class="fas fa-message"></i> Feedback</a>
+  <a href="#"><i class="fas fa-sliders-h"></i> Settings</a>
+  <a href="{{ url_for('ad_articles') }}"><i class="fas fa-newspaper"></i> Articles</a>
+  <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+  <h1>Feedback</h1>
+
+  <h2>Pending Feedback</h2>
+  <table id="feedbackTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Feedback</th>
+        <th>Rating</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Anaya Joshi</td>
+        <td>anaya.joshi@gmail.com</td>
+        <td>Really impressed with the AI assistant features!</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td>2025-10-01</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Rohan Mehta</td>
+        <td>rohan.mehta@gmail.com</td>
+        <td>The Hackathon event was super engaging!</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td>2025-10-03</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Priyanka Rana</td>
+        <td>priyanka.rana@gmail.com</td>
+        <td>Learned a lot from the cloud webinar.</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td>2025-10-05</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Arjun Thapa</td>
+        <td>arjun.thapa@gmail.com</td>
+        <td>The AI Workshop exceeded expectations.</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td>2025-10-06</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Kavita Shrestha</td>
+        <td>kavita.shrestha@gmail.com</td>
+        <td>Support from the team was very helpful.</td>
+        <td class="stars">⭐⭐⭐⭐</td>
+        <td>2025-10-07</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+      <tr>
+        <td>Siddharth Gautam</td>
+        <td>siddharth.gautam@gmail.com</td>
+        <td>Cloud webinar was extremely informative.</td>
+        <td class="stars">⭐⭐⭐⭐⭐</td>
+        <td>2025-10-08</td>
+        <td>
+          <button style="background:#10b981;color:white;" onclick="approve(this)">Approve</button>
+          <button style="background:#ef4444;color:white;" onclick="deleteRow(this)">Delete</button>
+          <button style="background:#3b82f6;color:white;" onclick="viewFeedback(this)">View</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Approved Feedback</h2>
+  <div class="approved-section" id="approvedFeedback">
+    <p>No approved feedback yet.</p>
+  </div>
+</div>
+
+<script>
+function approve(btn) {
+  const row = btn.parentElement.parentElement;
+  const name = row.cells[0].innerText;
+  const email = row.cells[1].innerText;
+  const feedback = row.cells[2].innerText;
+  const rating = row.cells[3].innerText;
+  const date = row.cells[4].innerText;
+
+  const approvedDiv = document.getElementById("approvedFeedback");
+  if (approvedDiv.innerHTML.includes("No approved feedback yet")) {
+    approvedDiv.innerHTML = "";
+  }
+
+  const p = document.createElement("p");
+  p.innerHTML = `<strong>${name} (${email})</strong> - ${rating}<br>${feedback}<br><em>${date}</em><hr>`;
+  approvedDiv.appendChild(p);
+
+  row.remove();
+}
+
+function deleteRow(btn) {
+  const row = btn.parentElement.parentElement;
+  row.remove();
+}
+
+function viewFeedback(btn) {
+  const row = btn.parentElement.parentElement;
+  const name = row.cells[0].innerText;
+  const email = row.cells[1].innerText;
+  const feedback = row.cells[2].innerText;
+  const rating = row.cells[3].innerText;
+  const date = row.cells[4].innerText;
+  alert(`Name: ${name}\nEmail: ${email}\nRating: ${rating}\nDate: ${date}\nFeedback:\n${feedback}`);
+}
+</script>
+
+</body>
+</html>

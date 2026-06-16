@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Event Gallery</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  body {
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f9;
+    display: flex;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 230px;
+    background: linear-gradient(180deg, #111827, #1f2937);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    position: fixed;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+  }
+  .sidebar h2 {
+    font-size: 22px;
+    margin-bottom: 40px;
+    text-align: center;
+    font-weight: bold;
+    color: #93c5fd;
+    letter-spacing: 1px;
+  }
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin: 6px 0;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+  }
+  .sidebar a i { margin-right: 10px; }
+  .sidebar a:hover, .sidebar a.active {
+    background: linear-gradient(90deg, #2563eb, #1d4ed8);
+    color: #fff;
+    transform: translateX(5px);
+  }
+  .logout-btn {
+    background: linear-gradient(90deg, #ef4444, #dc2626);
+    border: none;
+    padding: 10px 20px;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    margin-top: auto;
+    text-align: center;
+  }
+  .logout-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #f87171, #b91c1c);
+  }
+
+  /* Main Content */
+  .main {
+    margin-left: 230px;
+    padding: 30px;
+    flex-grow: 1;
+  }
+
+  h1 { text-align:center; color:#111827; margin-bottom:30px; }
+
+  .gallery-form, .gallery-section {
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    margin-bottom:30px;
+  }
+
+  .gallery-form select, .gallery-form input[type="file"], .gallery-form button {
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:6px;
+    border:1px solid #cbd5e1;
+    font-size:14px;
+  }
+
+  .gallery-form button {
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+  }
+
+  .gallery-form button:hover { background:#1e40af; }
+
+  .album-title { margin-top:20px; color:#111827; font-weight:bold; font-size:18px; margin-bottom:10px; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 400px;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .gallery-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-item .actions {
+    position:absolute;
+    top:5px;
+    right:5px;
+    display:flex;
+    gap:5px;
+  }
+
+  .gallery-item button {
+    border:none;
+    padding:5px 8px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:12px;
+    color:#fff;
+    transition:0.3s;
+  }
+
+  .gallery-item .edit-btn { background:#10b981; }
+  .gallery-item .edit-btn:hover { background:#047857; }
+  .gallery-item .delete-btn { background:#ef4444; }
+  .gallery-item .delete-btn:hover { background:#b91c1c; }
+
+  @media (max-width:768px){
+    .sidebar{width:100%;height:auto;position:relative;flex-direction:row;justify-content:space-around;}
+    .main{margin-left:0;padding:20px;}
+    .gallery-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fas fa-robot"></i> AI-Solutions</h2>
+  <a href="/admin_dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="{{ url_for('customer_inquiries') }}"><i class="fas fa-users"></i> Customer Inquiries</a>
+  <a href="#"><i class="fas fa-cogs"></i> Software Solutions</a>
+  <a href="{{ url_for('ad_events') }}"><i class="fas fa-calendar-alt"></i> Events</a>
+  <a href="{{ url_for('ad_gallery') }}" class="active"><i class="fas fa-image"></i> Gallery</a>
+  <a href="{{ url_for('ad_feedback') }}"><i class="fas fa-message"></i> Feedback</a>
+  <a href="#"><i class="fas fa-sliders-h"></i> Settings</a>
+  <a href="{{ url_for('ad_articles') }}"><i class="fas fa-newspaper"></i> Articles</a>
+  <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+
+  <h1>Admin Event Gallery Management</h1>
+
+  <!-- Upload New Image -->
+  <div class="gallery-form">
+    <h2>Add New Image to Event Album</h2>
+    <select id="eventSelect">
+      <option value="">Select Event</option>
+    </select>
+    <input type="file" id="imageInput" accept="image/*">
+    <button onclick="addImage()">Upload Image</button>
+  </div>
+
+  <!-- Existing Gallery -->
+  <div class="gallery-section" id="gallerySection">
+    <!-- Event albums and images will appear here -->
+  </div>
+
+</div>
+
+<script>
+  // Existing events
+  let events = [
+    {id:1, name:"AI Workshop"},
+    {id:2, name:"Hackathon 2025"},
+    {id:3, name:"Cloud Webinar"}
+  ];
+
+  // Gallery images mapped to events
+  let gallery = [
+    {id:1, eventId:1, src:'https://media.istockphoto.com/id/2193842031/photo/colleagues-talking-about-ai.jpg?s=612x612&w=0&k=20&c=0AxvlBxf4hPTOPbwTsy1BVEz6FQ02ZLEb86sH9t8uNk='},
+    {id:2, eventId:1, src:'https://media.istockphoto.com/id/2172166279/photo/a-seminar-and-workshop-on-coding-to-enhance-system-efficiency.jpg?s=612x612&w=0&k=20&c=svdCSb6iVhz2uQZkumCDFo8_UrXqDg8Qvk4lhkxwAb0='},
+    {id:3, eventId:2, src:'https://media.istockphoto.com/id/2042368948/photo/young-programmers-working-on-a-new-project-for-a-start-up-business.jpg?s=612x612&w=0&k=20&c=1VpqzGgk5PIbuJoP6XnNIHeHBro38H_vfKI5HFHilaM='}
+  ];
+
+  let counter = gallery.length + 1;
+
+  const eventSelect = document.getElementById('eventSelect');
+  events.forEach(e => {
+    const option = document.createElement('option');
+    option.value = e.id;
+    option.textContent = e.name;
+    eventSelect.appendChild(option);
+  });
+
+  function addImage() {
+    const eventId = parseInt(eventSelect.value);
+    const fileInput = document.getElementById('imageInput');
+    if(!eventId) { alert("Select an event."); return; }
+    if(fileInput.files.length === 0) { alert("Select an image."); return; }
+
+    const reader = new FileReader();
+    reader.onload = function(e){
+      gallery.push({id: counter++, eventId:eventId, src:e.target.result});
+      renderGallery();
+      fileInput.value = '';
+      eventSelect.value = '';
+    }
+    reader.readAsDataURL(fileInput.files[0]);
+  }
+
+  function editImage(id) {
+    const item = gallery.find(g => g.id===id);
+    const newSrc = prompt("Enter new image URL", item.src);
+    if(newSrc) { item.src = newSrc; renderGallery(); }
+  }
+
+  function deleteImage(id) {
+    if(confirm("Delete this image?")) {
+      gallery = gallery.filter(g => g.id!==id);
+      renderGallery();
+    }
+  }
+
+  function renderGallery() {
+    const gallerySection = document.getElementById('gallerySection');
+    gallerySection.innerHTML = '';
+
+    events.forEach(event => {
+      const eventImages = gallery.filter(g => g.eventId === event.id);
+      if(eventImages.length === 0) return;
+
+      const title = document.createElement('div');
+      title.classList.add('album-title');
+      title.textContent = event.name;
+      gallerySection.appendChild(title);
+
+      const grid = document.createElement('div');
+      grid.classList.add('gallery-grid');
+
+      eventImages.forEach(img => {
+        const div = document.createElement('div');
+        div.classList.add('gallery-item');
+        div.innerHTML = `
+          <img src="${img.src}" alt="Event Image">
+          <div class="actions">
+            <button class="edit-btn" onclick="editImage(${img.id})"><i class="fas fa-edit"></i></button>
+            <button class="delete-btn" onclick="deleteImage(${img.id})"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+
+      gallerySection.appendChild(grid);
+    });
+  }
+
+  renderGallery();
+</script>
+
+</body>
+</html>

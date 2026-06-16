@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login - AI Solutions</title>
+<style>
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--near-white);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+/* ---------- NAVBAR ---------- */
+.fixed-navbar {
+    position: fixed; top:0; left:0; width:100%;
+    background-color: var(--creamy-white);
+    display:flex; justify-content:center; gap:25px;
+    padding:15px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    z-index:1000;
+}
+.fixed-navbar a {
+    text-decoration:none; color:var(--primary-blue);
+    font-weight:700; padding:6px 12px; transition:0.3s;
+}
+.fixed-navbar a:hover, .fixed-navbar a.active { color: var(--secondary-blue); }
+.login-container {
+    background: var(--creamy-white);
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    width: 400px;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: var(--primary-blue);
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.flash {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+.flash-success { background-color: #d1f0ff; color: var(--primary-blue); }
+.flash-danger { background-color: #ffd1d1; color: #cc0000; }
+
+.login-container form {
+    display: flex;
+    flex-direction: column;
+}
+.login-container label {
+    margin-bottom: 5px;
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+.login-container input {
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+.login-container input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 8px var(--secondary-blue);
+}
+
+.login-container button {
+    padding: 12px;
+    background: var(--primary-blue);
+    color: var(--creamy-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.login-container button:hover {
+    background: var(--secondary-blue);
+    color: var(--primary-blue);
+}
+
+@media(max-width: 450px) {
+    .login-container { width: 90%; padding: 30px 20px; }
+}
+</style>
+
+<script src="https://www.google.com/recaptcha/api.js?render={{ site_key }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        submitBtn.disabled = true;
+
+        grecaptcha.ready(() => {
+            grecaptcha.execute('{{ site_key }}', { action: 'login' }).then(token => {
+                document.getElementById('g-recaptcha-response').value = token;
+                form.submit();
+            }).catch(() => {
+                alert('reCAPTCHA verification failed. Please try again.');
+                submitBtn.disabled = false;
+            });
+        });
+    });
+});
+</script>
+</head>
+<body>
+    <!-- Navbar -->
+<header>
+<nav class="fixed-navbar">
+    <a href="{{ url_for('landing') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('services') }}">Services</a>
+    <a href="{{ url_for('portfolio') }}">Portfolio</a>
+    <a href="{{ url_for('gallery') }}">Gallery</a>
+    <a href="{{ url_for('articles') }}">Articles</a>
+    <a href="{{ url_for('events') }}">Events</a>
+    <a href="{{ url_for('feedback') }}">Feedback</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('login') }}"class="active">Admin Login</a>
+</nav>
+</header>
+
+<div class="login-container">
+    <h2>Admin Login</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" placeholder="Enter admin username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Enter admin password" required>
+
+        <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

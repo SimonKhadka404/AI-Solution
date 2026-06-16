@@ -1,0 +1,10 @@
+Flask
+flask-bcrypt
+flask-mail
+authlib
+python-dotenv
+pyotp
+qrcode
+requests
+flask-login
+flask-talisman

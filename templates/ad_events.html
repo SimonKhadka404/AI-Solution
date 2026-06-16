@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Events Management</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f6f9;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 230px;
+      background: linear-gradient(180deg, #111827, #1f2937);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 15px;
+      position: fixed;
+      height: 100vh;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+    }
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 40px;
+      text-align: center;
+      font-weight: bold;
+      color: #93c5fd;
+      letter-spacing: 1px;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      margin: 6px 0;
+      color: #cbd5e1;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .sidebar a i { margin-right: 10px; }
+    .sidebar a:hover, .sidebar a.active {
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      color: #fff;
+      transform: translateX(5px);
+    }
+    .logout-btn {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      border: none;
+      padding: 10px 20px;
+      color: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      margin-top: auto;
+      text-align: center;
+    }
+    .logout-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #f87171, #b91c1c);
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 230px;
+      padding: 30px;
+      flex-grow: 1;
+    }
+
+    h1 {
+      text-align: center;
+      color: #111827;
+      margin-bottom: 30px;
+    }
+
+    .event-form, .event-table {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .event-form input, .event-form textarea, .event-form button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+    }
+
+    .event-form button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .event-form button:hover {
+      background: #1e40af;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th, table td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    table th {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    table td button {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-right: 5px;
+    }
+
+    table td button:hover {
+      background: #b91c1c;
+    }
+
+    table td .edit-btn {
+      background: #10b981;
+    }
+
+    table td .edit-btn:hover {
+      background: #047857;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        justify-content: space-around;
+      }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2><i class="fas fa-robot"></i> AI-Solutions</h2>
+    <a href="/admin_dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="{{ url_for('customer_inquiries') }}"><i class="fas fa-users"></i> Customer Inquiries</a>
+    <a href="#"><i class="fas fa-cogs"></i> Software Solutions</a>
+    <a href="{{ url_for('ad_events') }}" class="active"><i class="fas fa-calendar-alt"></i> Events</a>
+    <a href="{{ url_for('ad_gallery') }}"><i class="fas fa-image"></i> Gallery</a>
+    <a href="{{ url_for('ad_feedback') }}"><i class="fas fa-message"></i> Feedback</a>
+    <a href="#"><i class="fas fa-sliders-h"></i> Settings</a>
+    <a href="{{ url_for('ad_articles') }}"><i class="fas fa-newspaper"></i> Articles</a>
+    <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <h1>Admin Events Management</h1>
+
+    <!-- Add Event Form -->
+    <div class="event-form">
+      <h2>Add New Event</h2>
+      <input type="text" id="eventName" placeholder="Event Name">
+      <textarea id="eventDesc" rows="3" placeholder="Event Description"></textarea>
+      <input type="date" id="eventDate">
+      <input type="file" id="eventImage" accept="image/*">
+      <button onclick="addEvent()">Add Event</button>
+    </div>
+
+    <!-- Events Table -->
+    <div class="event-table">
+      <h2>Existing Events</h2>
+      <table id="eventsTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Event Name</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Event rows will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let events = [
+      {id: 1, name: "AI Workshop", desc: "Introduction to AI for beginners", date: "2025-10-15"},
+      {id: 2, name: "Hackathon 2025", desc: "24-hour coding challenge", date: "2025-11-05"},
+      {id: 3, name: "Webinar: Cloud Computing", desc: "Learn cloud technologies", date: "2025-12-01"}
+    ];
+    let counter = events.length + 1;
+
+    function addEvent() {
+      const name = document.getElementById('eventName').value;
+      const desc = document.getElementById('eventDesc').value;
+      const date = document.getElementById('eventDate').value;
+      const fileInput = document.getElementById('eventImage');
+
+      if(name === "" || desc === "" || date === "") {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      const event = {id: counter++, name, desc, date};
+      events.push(event);
+      renderTable();
+      clearForm();
+    }
+
+    function editEvent(id) {
+      const event = events.find(e => e.id === id);
+      const newName = prompt("Edit Event Name", event.name);
+      const newDesc = prompt("Edit Description", event.desc);
+      const newDate = prompt("Edit Date (YYYY-MM-DD)", event.date);
+
+      if(newName && newDesc && newDate){
+        event.name = newName;
+        event.desc = newDesc;
+        event.date = newDate;
+        renderTable();
+      }
+    }
+
+    function deleteEvent(id) {
+      events = events.filter(e => e.id !== id);
+      renderTable();
+    }
+
+    function clearForm() {
+      document.getElementById('eventName').value = '';
+      document.getElementById('eventDesc').value = '';
+      document.getElementById('eventDate').value = '';
+      document.getElementById('eventImage').value = '';
+    }
+
+    function renderTable() {
+      const tbody = document.querySelector("#eventsTable tbody");
+      tbody.innerHTML = "";
+
+      events.forEach((e, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${e.name}</td>
+          <td>${e.desc}</td>
+          <td>${e.date}</td>
+          <td>
+            <button class="edit-btn" onclick="editEvent(${e.id})"><i class="fas fa-edit"></i> Edit</button>
+            <button onclick="deleteEvent(${e.id})"><i class="fas fa-trash"></i> Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    renderTable();
+  </script>
+
+</body>
+</html>

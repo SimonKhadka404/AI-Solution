@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - AI Solutions</title>
+<style>
+/* ---------- VARIABLES ---------- */
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+
+/* ---------- RESET ---------- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-family); background: var(--near-white); color: var(--primary-blue); line-height:1.6; }
+
+/* ---------- GENERAL ---------- */
+section { padding:80px 4rem; max-width:1400px; margin:0 auto; }
+.section-title { font-size:3rem; text-align:center; margin-bottom:40px; font-weight:900; position:relative; }
+.section-title::after { content:''; width:100px; height:5px; background: var(--primary-blue); display:block; margin:20px auto 0; border-radius:2px; }
+.more-link-container { text-align:center; margin-top:30px; }
+.more-link { font-size:1.1rem; color: var(--primary-blue); font-weight:700; text-decoration:none; border-bottom:3px solid var(--primary-blue); padding-bottom:5px; transition:0.3s; }
+.more-link:hover { color: var(--secondary-blue); border-color: var(--secondary-blue); }
+
+.fixed-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #FFFBF5; /* creamy white */
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.fixed-navbar a {
+    text-decoration: none;
+    color: #204A87; /* primary blue */
+    font-weight: 700;
+    padding: 6px 12px;
+    transition: 0.3s;
+}
+
+.fixed-navbar a:hover,
+.fixed-navbar a.active {
+    color: #C3D5EB; /* secondary blue */
+}
+
+body {
+    padding-top: 60px; /* prevent content hiding behind navbar */
+}
+
+/* ---------- HERO ---------- */
+.hero { 
+    position: relative;
+    background: url('https://media.istockphoto.com/id/1419913245/photo/robot-and-human-hands-pointing-to-each-other-the-idea-of-creating-futuristic-ai-intelligent.jpg?s=612x612&w=0&k=20&c=vVkOGiSztkmhPBpCMIigjnwnUUrApJdQK-LslZBj_D0=') no-repeat center/cover; 
+    text-align:center; padding:120px 4rem; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1); 
+    color: #fff;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.45); /* overlay to make text visible */
+    border-radius:12px;
+    z-index:1;
+}
+
+.hero h1, .hero p {
+    position: relative;
+    z-index:2;
+}
+
+.hero h1 { font-size:3.5rem; margin-bottom:20px; text-shadow: 2px 2px 6px rgba(0,0,0,0.5); }
+.hero p { font-size:1.3rem; max-width:800px; margin:0 auto; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); }
+
+/* ---------- WHY CHOOSE AI SOLUTIONS ---------- */
+#why-choose { margin-top:80px; }
+#why-choose .container { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; }
+#why-choose .card { flex:0 0 300px; background: var(--creamy-white); padding:30px 20px; border-radius:12px; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,0.1); transition:0.3s; cursor:pointer; }
+#why-choose .card:hover { transform: translateY(-5px); backdrop-filter: blur(10px); background: rgba(255,255,255,0.7); box-shadow:0 12px 30px rgba(0,0,0,0.2); }
+#why-choose .card h3 { font-size:1.5rem; color: var(--primary-blue); margin-bottom:15px; font-weight:900; }
+#why-choose .card p { font-size:1rem; color:#333; }
+
+/* ---------- OUR MISSION & VISION ---------- */
+.mission-vision { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; margin-top:60px; }
+.mv-card { flex:0 0 400px; background: var(--secondary-blue); color:#fff; border-radius:12px; padding:40px 30px; transition:0.3s; box-shadow:0 6px 20px rgba(0,0,0,0.1); text-align:center; }
+.mv-card h3 { font-size:1.8rem; margin-bottom:20px; }
+.mv-card p { font-size:1rem; line-height:1.5; }
+.mv-card:hover { transform: translateY(-5px) scale(1.03); box-shadow:0 12px 30px rgba(0,0,0,0.2); background: var(--creamy-white); color: var(--primary-blue); }
+
+/* ---------- TEAM ---------- */
+.team { margin-top:80px; }
+.team-container { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; }
+.team-member { flex:0 0 250px; background: var(--near-white); border-radius:12px; padding:20px; text-align:center; transition:0.3s; box-shadow:0 4px 15px rgba(0,0,0,0.05); }
+.team-member img { width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:15px; }
+.team-member h4 { font-size:1.3rem; margin-bottom:5px; color: var(--primary-blue); }
+.team-member p { font-size:0.95rem; color:#555; line-height:1.4; }
+.team-member:hover { transform: translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+
+/* ---------- CTA / CONTACT ---------- */
+.cta { background: var(--primary-blue); color: var(--creamy-white); text-align:center; padding:60px 4rem; border-radius:12px; margin-top:80px; }
+.cta h2 { font-size:2.8rem; margin-bottom:20px; }
+.cta p { font-size:1.2rem; max-width:700px; margin:0 auto 20px; }
+.cta a { background: var(--secondary-blue); color: var(--primary-blue); padding:15px 35px; border-radius:6px; text-decoration:none; font-weight:700; transition:0.3s; }
+.cta a:hover { background: var(--primary-blue); color: var(--creamy-white); transform:translateY(-2px); }
+
+/* ---------- FOOTER ---------- */
+footer { background: var(--primary-blue); color: var(--creamy-white); padding:30px 20px; text-align:center; margin-top:40px; }
+footer a { color: var(--secondary-blue); text-decoration:none; font-weight:700; }
+footer a:hover { color: var(--creamy-white); }
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    .mission-vision { flex-direction:column; }
+    .team-container { flex-direction:column; }
+    #why-choose .container { flex-direction:column; }
+    section { padding:60px 2rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="fixed-navbar">
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('about') }}" class="active">About</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('articles') }}">Articles</a>
+        <a href="{{ url_for('events') }}">Events</a>
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('login') }}">Admin Login</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>About AI Solutions</h1>
+    <p>We are dedicated to providing innovative AI solutions that empower businesses to transform, optimize, and innovate. Our expert team combines technology and strategy to deliver measurable results.</p>
+</section>
+
+<!-- WHY CHOOSE AI SOLUTIONS -->
+<section id="why-choose">
+    <h2 class="section-title">Why Choose AI Solutions</h2>
+    <div class="container">
+        <div class="card">
+            <h3>Expert Team</h3>
+            <p>Our team of AI experts delivers innovative solutions tailored to your business needs.</p>
+        </div>
+        <div class="card">
+            <h3>Cutting-Edge Technology</h3>
+            <p>We leverage the latest AI and automation technologies to drive efficiency and growth.</p>
+        </div>
+        <div class="card">
+            <h3>Customer Focused</h3>
+            <p>We prioritize your goals and ensure seamless integration into your workflows.</p>
+        </div>
+        <div class="card">
+            <h3>Proven Results</h3>
+            <p>Our solutions have helped businesses increase productivity and enhance customer satisfaction.</p>
+        </div>
+        <div class="card">
+            <h3>Cost Efficiency</h3>
+            <p>Optimize your operations and reduce costs with intelligent AI strategies.</p>
+        </div>
+        <div class="card">
+            <h3>Scalable Solutions</h3>
+            <p>Our AI solutions grow with your business, ensuring long-term value.</p>
+        </div>
+    </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section id="mission-vision">
+    <h2 class="section-title">Our Mission & Vision</h2>
+    <div class="mission-vision">
+        <div class="mv-card">
+            <h3>Our Mission</h3>
+            <p>To deliver cutting-edge AI solutions that increase efficiency, productivity, and innovation across industries.</p>
+        </div>
+        <div class="mv-card">
+            <h3>Our Vision</h3>
+            <p>To become a global leader in AI technologies, empowering businesses to achieve sustainable growth and smarter decision-making.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-container">
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="Team Member">
+            <h4>John Doe</h4>
+            <p>CEO & AI Strategist</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Team Member">
+            <h4>Jane Smith</h4>
+            <p>Lead AI Engineer</p>
+        </div>
+        <div class="team-member">
+            <img src="https://randomuser.me/api/portraits/men/13.jpg" alt="Team Member">
+            <h4>Mike Johnson</h4>
+            <p>Product Manager</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta">
+    <h2>Get in Touch</h2>
+    <p>Ready to elevate your business with AI solutions? Contact us today and start your journey towards smarter operations.</p>
+    <a href="contact.html">Contact Us</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2025 AI Solutions. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

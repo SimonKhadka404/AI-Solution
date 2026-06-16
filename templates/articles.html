@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Articles - AI Solutions</title>
+<style>
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-family); background: var(--near-white); color: var(--primary-blue); padding-top:60px; line-height:1.6; }
+
+/* NAVBAR */
+.fixed-navbar {
+    position: fixed; top:0; left:0; width:100%;
+    background-color: var(--creamy-white);
+    display:flex; justify-content:center; gap:25px;
+    padding:15px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    z-index:1000;
+}
+.fixed-navbar a { text-decoration:none; color:var(--primary-blue); font-weight:700; padding:6px 12px; transition:0.3s; }
+.fixed-navbar a:hover, .fixed-navbar a.active { color:var(--secondary-blue); }
+
+/* SECTION */
+section { padding:80px 5%; max-width:1400px; margin:0 auto; text-align:center; }
+section h2 { font-size:3rem; font-weight:900; margin-bottom:40px; color: var(--primary-blue); }
+section h2::after { content:''; width:100px; height:5px; background: var(--primary-blue); display:block; margin:20px auto 0; border-radius:2px; }
+
+/* ARTICLE GRID */
+.article-grid {
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:20px;
+}
+.article-card {
+    background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.article-card img { width:100%; height:180px; object-fit:cover; }
+.article-card h3 { font-size:1.4rem; margin:15px; }
+.article-card p { font-size:1rem; margin:0 15px 15px; }
+.article-card:hover { transform: translateY(-5px); box-shadow:0 6px 12px rgba(0,0,0,0.15); }
+.read-more { display:block; text-decoration:none; margin:0 15px 15px; color:var(--secondary-blue); font-weight:700; transition:0.3s; }
+.read-more:hover { color:var(--primary-blue); }
+
+/* MODAL */
+.modal { display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.85); justify-content:center; align-items:flex-start; padding:40px 20px; overflow:auto; }
+.modal-content { background:#fff; border-radius:12px; max-width:900px; width:95%; padding:30px; position:relative; text-align:left; }
+.modal-content img { max-width:300px; float:left; margin-right:20px; margin-bottom:20px; border-radius:8px; }
+.modal-content h3 { margin-bottom:10px; font-size:2rem; color: var(--primary-blue); }
+.modal-content p, .modal-content h4 { margin-bottom:15px; font-size:1.1rem; }
+.modal-content .author-date { font-size:0.9rem; color:#555; margin-bottom:15px; }
+.close-btn { position:absolute; top:15px; right:20px; font-size:2rem; font-weight:700; color:#204A87; cursor:pointer; clear:both; }
+
+/* RESPONSIVE */
+@media(max-width:1200px){ .article-grid { grid-template-columns:repeat(3,1fr); } }
+@media(max-width:992px){ .article-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:600px){ .article-grid { grid-template-columns:1fr; } }
+@media(max-width:700px){ .modal-content img { float:none; display:block; max-width:100%; margin:0 0 20px 0; } }
+</style>
+</head>
+<body>
+
+<header>
+<nav class="fixed-navbar">
+    <a href="{{ url_for('landing') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('services') }}">Services</a>
+    <a href="{{ url_for('portfolio') }}">Portfolio</a>
+    <a href="{{ url_for('gallery') }}">Gallery</a>
+    <a href="{{ url_for('articles') }}" class="active">Articles</a>
+    <a href="{{ url_for('events') }}">Events</a>
+    <a href="{{ url_for('feedback') }}">Feedback</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('login') }}">Admin Login</a>
+</nav>
+</header>
+
+<section id="articles">
+<h2>Our Articles</h2>
+<div class="article-grid">
+
+<!-- ===== ARTICLE 1 (Full article example) ===== -->
+<div class="article-card" data-full='{
+"title":"How AI is Transforming Digital Workflows",
+"author":"John Smith, AI Strategist",
+"date":"September 30, 2025",
+"image":"https://images.unsplash.com/photo-1581090700227-9f3f0a1f4f59?w=400",
+"content":"<p>Artificial Intelligence (AI) is revolutionizing the way businesses operate. By automating repetitive tasks, analyzing data, and providing predictive insights, AI enables organizations to focus on strategic goals while improving operational efficiency.</p><h4>AI-Powered Virtual Assistants</h4><p>Virtual assistants answer employee and customer queries instantly, reducing response times and increasing satisfaction.</p><h4>Workflow Automation</h4><p>AI-driven workflow automation streamlines repetitive tasks across departments, ensuring accuracy and consistency while freeing employees to focus on creative and strategic work.</p><h4>Predictive Analytics</h4><p>By analyzing historical data, predictive analytics forecasts trends, detects bottlenecks, and helps plan resources efficiently.</p><h4>Data Security Considerations</h4><p>Integrating AI requires careful handling of sensitive data. Ethical and secure practices must be in place to protect information.</p><h4>Conclusion</h4><p>Adopting AI thoughtfully enhances business efficiency, employee experience, and innovation, positioning companies for long-term success in the digital era.</p>"
+}'>
+<img src="https://media.istockphoto.com/id/2079932560/photo/ai-driven-workflow-automating-data-management-analytics-and-business-reports-with-kpis.jpg?s=612x612&w=0&k=20&c=3zvRBQpbnWa9d6OWZnaGO37DcLY8aMjV1iXhtjZsnRg=" data-service="Workflow Automation" alt="">
+<h3>How AI is Transforming Digital Workflows</h3>
+<p>AI is changing business operations, automating tasks, and improving efficiency.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<!-- ===== ARTICLES 2-8 (Short descriptions) ===== -->
+<div class="article-card" data-full='{"title":"AI Chatbots in Customer Service","author":"Jane Doe","date":"Sep 20, 2025","image":"https://images.unsplash.com/photo-1593642634367-d91a135587b5?w=400","content":"AI chatbots help businesses improve response times and customer satisfaction by automating interactions."}'>
+<img src="https://media.istockphoto.com/id/1933417108/photo/ai-chatbot-artificial-intelligence-concept.jpg?s=612x612&w=0&k=20&c=5Snaez5rJ6USlEYcUZBIrCb8AK6GowyDsTC8lf6vkLs=" alt="">
+<h3>AI Chatbots in Customer Service</h3>
+<p>Learn how chatbots enhance customer interactions and reduce response times.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<!-- Add remaining articles similarly... -->
+<div class="article-card" data-full='{"title":"Predictive Analytics for Businesses","content":"Short description of predictive analytics for business decisions."}'>
+<img src="https://media.istockphoto.com/id/2173477569/photo/financial-planner-with-a-i-tools-big-data-of-business-investing-predictive-analytics-to.jpg?s=612x612&w=0&k=20&c=B7BVtp__6TKULk1x0DeueF_Fd6u3AIpVIqrhCB9WG5U=" alt="">
+<h3>Predictive Analytics for Businesses</h3>
+<p>Using AI to forecast trends and support proactive decision-making.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<div class="article-card" data-full='{"title":"RPA: Robotic Process Automation","content":"Short description of RPA implementation."}'>
+<img src="https://media.istockphoto.com/id/1562424366/photo/rpa-robotic-process-automation.jpg?s=612x612&w=0&k=20&c=dRUQt5YywUO2NLT0dRM01F9mwV157wxr1I05HZO-Aqw=" alt="">
+<h3>RPA: Robotic Process Automation</h3>
+<p>Automating repetitive tasks for greater efficiency and reduced errors.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<div class="article-card" data-full='{"title":"AI Security and Threat Detection","content":"Short description of AI security."}'>
+<img src="https://media.istockphoto.com/id/2222990006/photo/artificial-intelligence-machine-learning-large-language-model-ai-technology.jpg?s=612x612&w=0&k=20&c=dY6aI9ge6Rdr9oPQY2FT5rpFZe6UU4q02dD1EMgs4Sc=" alt="">
+<h3>AI Security and Threat Detection</h3>
+<p>Protecting data and systems with AI-driven monitoring tools.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<div class="article-card" data-full='{"title":"AI in Software Prototyping","content":"Short description of AI prototyping."}'>
+<img src="https://media.istockphoto.com/id/1300792680/photo/close-up-ux-developer-and-ui-designer-use-augmented-reality-brainstorming-about-mobile-app.jpg?s=612x612&w=0&k=20&c=bJDXmsuku-Wg2dHF4cpVN0owy5AXK-i-kg6gqyFUwJg=" alt="">
+<h3>AI in Software Prototyping</h3>
+<p>Rapid prototyping and testing of digital solutions using AI technologies.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<div class="article-card" data-full='{"title":"Cloud AI Integration","content":"Short description of cloud AI integration."}'>
+<img src="https://media.istockphoto.com/id/2169994280/photo/ai-cloud-artificial-intelligence-security-system-technology-concept.jpg?s=612x612&w=0&k=20&c=fDQ1uoiKtYTRPzYg98_6AconYNZqMa_gmZypKeV7ZOw=" alt="">
+<h3>Cloud AI Integration</h3>
+<p>Seamless AI integration with cloud platforms for scalable solutions.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+
+<div class="article-card" data-full='{"title":"AI Strategy Consulting","content":"Short description of AI strategy consulting."}'>
+<img src="https://media.istockphoto.com/id/2163506576/photo/ai-laws-and-regulations-concept-hand-typing-on-laptop-with-digital-icons-representing.jpg?s=612x612&w=0&k=20&c=CwgK4rD0bxGCbMmzfvetAlQ7EQlxPpAxyQ5pTvPo4nM=" alt="">
+<h3>AI Strategy Consulting</h3>
+<p>Planning and implementing AI strategies for business growth.</p>
+<a href="#" class="read-more">Read More</a>
+</div>
+</div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="articleModal">
+<div class="modal-content">
+    <span class="close-btn" id="closeArticle">&times;</span>
+    <img id="modalImage" src="" alt="">
+    <h3 id="modalTitle"></h3>
+    <div class="author-date" id="modalAuthor"></div>
+    <div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+// Modal functionality
+const readBtns = document.querySelectorAll('.read-more');
+const modal = document.getElementById('articleModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const modalAuthor = document.getElementById('modalAuthor');
+const modalImage = document.getElementById('modalImage');
+const closeModal = document.getElementById('closeArticle');
+
+readBtns.forEach(btn => {
+    btn.addEventListener('click', e => {
+        e.preventDefault();
+        const card = btn.closest('.article-card');
+        const data = JSON.parse(card.dataset.full);
+        modalTitle.textContent = data.title;
+        modalAuthor.innerHTML = data.author ? `By ${data.author} | ${data.date || ''}` : '';
+        modalContent.innerHTML = data.content;
+        modalImage.src = data.image || '';
+        modal.style.display = 'flex';
+        window.scrollTo(0,0);
+    });
+});
+
+closeModal.addEventListener('click', ()=> modal.style.display='none');
+window.addEventListener('click', e => { if(e.target == modal) modal.style.display='none'; });
+</script>
+
+</body>
+</html>

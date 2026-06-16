@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Inquiries - AI Solutions</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: linear-gradient(180deg, #111827, #1f2937);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px;
+  position: fixed;
+  height: 100vh;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+}
+.sidebar h2 {
+  font-size: 22px;
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: bold;
+  color: #93c5fd;
+}
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  margin: 6px 0;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.sidebar a i { margin-right: 10px; }
+.sidebar a:hover, .sidebar a.active {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* Main */
+.main {
+  margin-left: 230px;
+  padding: 30px;
+  flex-grow: 1;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+.navbar h1 {
+  font-size: 26px;
+  color: #111827;
+}
+.logout-btn {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  border: none;
+  padding: 10px 20px;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+.logout-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #f87171, #b91c1c);
+}
+
+/* Tabs */
+.tab-buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+.tab-buttons button {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.tab-buttons button:hover {
+  background: #1d4ed8;
+}
+.tab-buttons button.active {
+  background: #93c5fd;
+  color: #1e3a8a;
+}
+
+/* Table Section */
+.table-section {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  animation: fadeIn 0.6s ease-in-out;
+}
+.table-section h2 {
+  margin-bottom: 15px;
+  color: #1e3a8a;
+}
+#searchInputContact, #searchInputEvent {
+  margin-bottom: 15px;
+  padding: 8px 12px;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.export-btn {
+  background: linear-gradient(90deg, #10b981, #059669);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+.export-btn:hover {
+  background: #047857;
+  transform: scale(1.05);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table th, table td {
+  text-align: left;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+table th {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+tr:nth-child(even) { background-color: #f9fafb; }
+tr:hover { background: #e0f2fe; transition: 0.2s; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-around; }
+  .main { margin-left: 0; padding: 20px; }
+  .navbar h1 { font-size: 22px; }
+  table th, table td { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fas fa-robot"></i> AI-Solutions</h2>
+  <a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+  <a href="{{ url_for('customer_inquiries') }}"><i class="fas fa-users"></i> Customer Inquiries</a>
+  <a href="#"><i class="fas fa-cogs"></i> Software Solutions</a>
+  <a href="{{ url_for('ad_events') }}"><i class="fas fa-calendar-alt"></i> Events</a>
+  <a href="{{ url_for('ad_gallery') }}"><i class="fas fa-image"></i> Gallery</a>
+  <a href="{{ url_for('ad_feedback') }}"><i class="fas fa-message"></i> Feedback</a>
+  <a href="#"><i class="fas fa-sliders-h"></i> Settings</a>
+  <a href="{{ url_for('ad_articles') }}"><i class="fas fa-newspaper"></i> Articles</a>
+  <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+</div>
+
+<div class="main">
+  <div class="navbar">
+    <h1>Customer Inquiries & Registrations</h1>
+    <a href="{{ url_for('logout') }}"><button class="logout-btn">Logout</button></a>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-buttons">
+    <button class="active" onclick="showTab('contact', event)"><i class="fas fa-envelope"></i> Contact Inquiries</button>
+    <button onclick="showTab('event', event)"><i class="fas fa-calendar-check"></i> Event Registrations</button>
+  </div>
+
+  <!-- Contact Inquiries Table -->
+  <div id="contact" class="table-section">
+    <h2>Contact Inquiries</h2>
+    <button class="export-btn" onclick="exportTableToCSV('contact.csv', 'contact')"><i class="fas fa-file-csv"></i> Export CSV</button>
+    <input type="text" id="searchInputContact" placeholder="Search Contact Inquiries...">
+    <table id="contactTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Message</th><th>GDPR</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for inquiry in inquiries %}
+        <tr>
+          <td>{{ inquiry['name'] }}</td>
+          <td>{{ inquiry['email'] }}</td>
+          <td>{{ inquiry['phone'] }}</td>
+          <td>{{ inquiry['company'] }}</td>
+          <td>{{ inquiry['message'] }}</td>
+          <td>{{ 'Yes' if inquiry['gdpr_consent'] == 1 else 'No' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="text-align:center;">No contact inquiries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Event Registrations Table -->
+  <div id="event" class="table-section" style="display:none;">
+    <h2>Event Registrations</h2>
+    <button class="export-btn" onclick="exportTableToCSV('event_registrations.csv', 'event')"><i class="fas fa-file-csv"></i> Export CSV</button>
+    <input type="text" id="searchInputEvent" placeholder="Search Event Registrations...">
+    <table id="eventTable">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Job Title</th>
+          <th>Notes</th><th>Event</th><th>Event Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for reg in registrations %}
+        <tr>
+          <td>{{ reg['name'] }}</td>
+          <td>{{ reg['email'] }}</td>
+          <td>{{ reg['phone'] }}</td>
+          <td>{{ reg['company'] }}</td>
+          <td>{{ reg['job_title'] }}</td>
+          <td>{{ reg['notes'] }}</td>
+          <td>{{ reg['event_name'] }}</td>
+          <td>{{ reg['event_date'] }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" style="text-align:center;">No event registrations yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function showTab(type, event) {
+  document.getElementById('contact').style.display = type === 'contact' ? 'block' : 'none';
+  document.getElementById('event').style.display = type === 'event' ? 'block' : 'none';
+  document.querySelectorAll('.tab-buttons button').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+document.getElementById("searchInputContact").addEventListener("keyup", function() {
+  const filter = this.value.toLowerCase();
+  document.querySelectorAll("#contact tbody tr").forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+  });
+});
+
+document.getElementById("searchInputEvent").addEventListener("keyup", function() {
+  const filter = this.value.toLowerCase();
+  document.querySelectorAll("#event tbody tr").forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+  });
+});
+
+function exportTableToCSV(filename, tableId) {
+  const table = document.querySelector(`#${tableId} table`) || document.getElementById(`${tableId}Table`);
+  const rows = table.querySelectorAll("tr");
+  let csv = [];
+  rows.forEach(row => {
+    const cols = row.querySelectorAll("th, td");
+    const rowData = Array.from(cols).map(col => `"${col.innerText.replace(/"/g, '""')}"`);
+    csv.push(rowData.join(","));
+  });
+  const csvFile = new Blob([csv.join("\n")], { type: "text/csv" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(csvFile);
+  link.download = filename;
+  link.click();
+}
+</script>
+
+</body>
+</html>

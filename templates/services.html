@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - AI Solutions</title>
+<style>
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-family); background: var(--near-white); color: var(--primary-blue); line-height:1.6; }
+
+/* Navbar */
+.fixed-navbar {
+    position: fixed;
+    top:0; left:0; width:100%; background-color: var(--creamy-white);
+    display:flex; justify-content:center; gap:25px; padding:15px 0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1); z-index:1000;
+}
+.fixed-navbar a { text-decoration:none; color:var(--primary-blue); font-weight:700; padding:6px 12px; transition:0.3s; }
+.fixed-navbar a:hover, .fixed-navbar a.active { color: var(--secondary-blue); }
+body { padding-top:60px; }
+
+/* Section Titles */
+section { padding:80px 4rem; max-width:1400px; margin:0 auto; }
+.section-title { font-size:3rem; text-align:center; margin-bottom:40px; font-weight:900; position:relative; }
+.section-title::after { content:''; width:100px; height:5px; background: var(--primary-blue); display:block; margin:20px auto 0; border-radius:2px; }
+
+/* Service Cards */
+#services .container {
+    display:flex; flex-wrap:wrap; gap:30px; justify-content:center;
+}
+#services .card {
+    position:relative; width:250px; height:250px; border-radius:12px; overflow:hidden;
+    background-size:cover; background-position:center; cursor:pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+#services .card .title-overlay {
+    position:absolute; bottom:0; left:0; width:100%; text-align:center;
+    background: rgba(32,74,135,0.6); padding:10px 0;
+}
+#services .card .title-overlay h3 {
+    font-size:1.3rem; color:#fff; font-weight:900; text-shadow:1px 1px 4px rgba(0,0,0,0.3);
+}
+#services .card:hover { transform: translateY(-5px) scale(1.05); box-shadow:0 10px 25px rgba(0,0,0,0.3); }
+
+/* Modal */
+.modal {
+    display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:2000;
+}
+.modal-content {
+    background: var(--creamy-white); padding:30px; border-radius:12px;
+    max-width:700px; width:90%; position:relative; box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+.modal-content h3 { font-size:2rem; margin-bottom:15px; }
+.modal-content p { font-size:1rem; line-height:1.6; }
+.close-btn {
+    position:absolute; top:10px; right:15px; font-size:1.5rem; cursor:pointer; color:var(--primary-blue);
+}
+
+/* Responsive */
+@media(max-width:768px){ section{padding:60px 2rem;} #services .card{width:45%;} }
+@media(max-width:480px){ #services .card{width:90%;} }
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="fixed-navbar">
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('services') }}" class="active">Services</a>
+        <a href="{{ url_for('portfolio') }}">Portfolio</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('articles') }}">Articles</a>
+        <a href="{{ url_for('events') }}">Events</a>
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('login') }}">Admin Login</a>
+    </nav>
+</header>
+
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="container">
+        <!-- 18 Service Cards -->
+        <div class="card" style="background-image:url('https://plus.unsplash.com/premium_photo-1725985758331-e1b46919d8cf?w=1000');" data-service="AI Virtual Assistants">
+            <div class="title-overlay"><h3>AI Virtual Assistants</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1698710873/photo/automation-software-technology-process-system.jpg?s=612x612&w=0&k=20&c=LD3dmRbyPIkD8TkmWsJDWN-gcpHSADUgFqWWqiSkvFI=');" data-service="Workflow Automation">
+            <div class="title-overlay"><h3>Workflow Automation</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=1000');" data-service="Software Solutions">
+            <div class="title-overlay"><h3>Software Solutions</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2154830395/photo/data-analytics-dashboard-display-business-and-financial-investment-hud-infographic-of.jpg?s=612x612&w=0&k=20&c=xhE1DylfgB5g-9JxzJEs16ZTD4hhAsB7EBx0U8L3gYU=');" data-service="Data Analytics">
+            <div class="title-overlay"><h3>Data Analytics</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1933417108/photo/ai-chatbot-artificial-intelligence-concept.jpg?s=612x612&w=0&k=20&c=5Snaez5rJ6USlEYcUZBIrCb8AK6GowyDsTC8lf6vkLs=');" data-service="Chatbot Development">
+            <div class="title-overlay"><h3>Chatbot Development</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1435014643/photo/ai-machine-learning-robot-hand-ai-artificial-intelligence-assistance-human-touching-on-big.jpg?s=612x612&w=0&k=20&c=MlbHdhkfqetT9b9kq58EPb2x_twui75NS-dCY01nf4Q=');" data-service="AI Consulting">
+            <div class="title-overlay"><h3>AI Consulting</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2173477569/photo/financial-planner-with-a-i-tools-big-data-of-business-investing-predictive-analytics-to.jpg?s=612x612&w=0&k=20&c=B7BVtp__6TKULk1x0DeueF_Fd6u3AIpVIqrhCB9WG5U=');" data-service="Predictive Analytics">
+            <div class="title-overlay"><h3>Predictive Analytics</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1516277094/photo/young-female-teacher-giving-a-data-science-presentation-in-a-dark-auditorium-with-projecting.jpg?s=612x612&w=0&k=20&c=NgyW23VOapSLyllIJwJnoryZEyM1JMfz1mgTKBJoCpY=');" data-service="AI Training">
+            <div class="title-overlay"><h3>AI Training</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1562424366/photo/rpa-robotic-process-automation.jpg?s=612x612&w=0&k=20&c=dRUQt5YywUO2NLT0dRM01F9mwV157wxr1I05HZO-Aqw=');" data-service="RPA Solutions">
+            <div class="title-overlay"><h3>RPA Solutions</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2222990006/photo/artificial-intelligence-machine-learning-large-language-model-ai-technology.jpg?s=612x612&w=0&k=20&c=dY6aI9ge6Rdr9oPQY2FT5rpFZe6UU4q02dD1EMgs4Sc=');" data-service="AI Security">
+            <div class="title-overlay"><h3>AI Security</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2177553606/photo/leveraging-artificial-intelligence-in-decision-making-engineer-using-laptop-for-optimization.jpg?s=612x612&w=0&k=20&c=S45NkoX__SGByp-MBiA9HoyWR9KB8prqSOj4VdFQngQ=');" data-service="NLP Solutions">
+            <div class="title-overlay"><h3>NLP Solutions</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2012393906/photo/big-data-analysis-with-ai-technology-person-using-machine-learning-and-deep-learning-neural.jpg?s=612x612&w=0&k=20&c=x6GEnjoq6PJR8f5VdlIIGfCuJMEXO4AZZUcbgJC9_HU=');" data-service="Computer Vision">
+            <div class="title-overlay"><h3>Computer Vision</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2160751464/photo/human-resource-concept-a-businessman-or-hr-manager-interacting-with-digital-icons-of-employee.jpg?s=612x612&w=0&k=20&c=9hR6jxdJrxGTZMgGF1jIi7nsRvL0870Bg2V6s3a8v6Q=');" data-service="Digital Employee Experience">
+            <div class="title-overlay"><h3>Digital Employee Experience</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1300792680/photo/close-up-ux-developer-and-ui-designer-use-augmented-reality-brainstorming-about-mobile-app.jpg?s=612x612&w=0&k=20&c=bJDXmsuku-Wg2dHF4cpVN0owy5AXK-i-kg6gqyFUwJg=');" data-service="Prototyping Solutions">
+            <div class="title-overlay"><h3>Prototyping Solutions</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2163506576/photo/ai-laws-and-regulations-concept-hand-typing-on-laptop-with-digital-icons-representing.jpg?s=612x612&w=0&k=20&c=CwgK4rD0bxGCbMmzfvetAlQ7EQlxPpAxyQ5pTvPo4nM=');" data-service="AI Strategy Consulting">
+            <div class="title-overlay"><h3>AI Strategy Consulting</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2169994280/photo/ai-cloud-artificial-intelligence-security-system-technology-concept.jpg?s=612x612&w=0&k=20&c=fDQ1uoiKtYTRPzYg98_6AconYNZqMa_gmZypKeV7ZOw=');" data-service="Cloud AI Integration">
+            <div class="title-overlay"><h3>Cloud AI Integration</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/2177553606/photo/leveraging-artificial-intelligence-in-decision-making-engineer-using-laptop-for-optimization.jpg?s=612x612&w=0&k=20&c=S45NkoX__SGByp-MBiA9HoyWR9KB8prqSOj4VdFQngQ=');" data-service="AI Process Optimization">
+            <div class="title-overlay"><h3>AI Process Optimization</h3></div>
+        </div>
+        <div class="card" style="background-image:url('https://media.istockphoto.com/id/1939454438/photo/digital-search-icon-on-future-tech-background-search-engine-evolution-futuristic-search-icon.jpg?s=612x612&w=0&k=20&c=Ucxf4wLJ6CR_ohviNQ-DNgRarBUjcsST9-ndGTpdDng=');" data-service="AI Monitoring & Reporting">
+            <div class="title-overlay"><h3>AI Monitoring & Reporting</h3></div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="serviceModal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 id="modalTitle">Service Title</h3>
+        <p id="modalDesc">Service description goes here.</p>
+    </div>
+</div>
+
+<script>
+const cards = document.querySelectorAll('#services .card');
+const modal = document.getElementById('serviceModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const closeBtn = document.querySelector('.close-btn');
+
+const descriptions = {
+    "AI Virtual Assistants": "AI Virtual Assistants are intelligent agents that automate routine tasks, answer employee and customer queries, schedule meetings, and provide real-time support. By integrating AI-powered assistants, businesses can reduce response time, increase productivity, and ensure consistent support, allowing human teams to focus on higher-value tasks. Our AI assistants also continuously learn from interactions, improving accuracy and efficiency over time, and are customizable to fit specific industry needs.",
+    
+    "Workflow Automation": "Workflow Automation leverages AI and machine learning to streamline complex business processes. It reduces manual effort by automating repetitive tasks, routing approvals, and integrating multiple software systems seamlessly. This ensures faster processing, fewer errors, and better adherence to organizational standards. AI-driven workflow automation also allows real-time monitoring and adaptive optimization, improving efficiency across departments and supporting faster decision-making.",
+    
+    "Software Solutions": "Custom Software Solutions involve designing and implementing AI-powered applications that address specific business challenges. From enterprise software to specialized tools, our solutions enhance operational efficiency, facilitate data-driven decision-making, and integrate with existing systems. We focus on delivering scalable, secure, and future-proof software that aligns with business objectives, helping organizations innovate and maintain competitive advantage in the digital era.",
+    
+    "Data Analytics": "Data Analytics services provide businesses with insights derived from structured and unstructured data. Using advanced AI algorithms, we analyze trends, detect patterns, and generate actionable reports. This empowers companies to make informed strategic decisions, optimize operations, improve customer engagement, and anticipate market changes. Our analytics solutions support predictive modeling, performance tracking, and visualization for easy interpretation by decision-makers.",
+    
+    "Chatbot Development": "Our Chatbot Development service creates interactive, AI-powered chatbots for websites, mobile apps, and internal systems. These chatbots handle customer queries, provide product recommendations, and support employee self-service. They reduce response times, increase engagement, and provide consistent interactions 24/7. Additionally, our chatbots integrate seamlessly with other business systems, capturing data for continuous learning and improvement.",
+    
+    "AI Consulting": "AI Consulting provides organizations with strategic guidance on adopting artificial intelligence across operations. Our experts evaluate business processes, identify opportunities for AI integration, and develop roadmaps for implementation. We advise on technology selection, risk management, compliance, and scaling strategies to ensure successful AI adoption. This helps businesses maximize ROI and achieve long-term competitive advantage.",
+    
+    "Predictive Analytics": "Predictive Analytics uses AI models and historical data to forecast future trends, behaviors, and outcomes. This allows organizations to anticipate market changes, optimize resource allocation, and make proactive decisions. By predicting customer behavior, operational bottlenecks, and potential risks, companies can improve efficiency, reduce costs, and enhance overall performance.",
+    
+    "AI Training": "AI Training services focus on educating employees and teams on AI concepts, tools, and applications. We provide workshops, tutorials, and hands-on sessions to help staff understand AI capabilities, integrate AI into workflows, and leverage technology effectively. Training ensures higher adoption, reduces resistance to change, and empowers teams to make data-driven decisions using AI tools.",
+    
+    "RPA Solutions": "Robotic Process Automation (RPA) uses AI-driven robots to automate repetitive, rule-based tasks. These include data entry, report generation, and system updates. By implementing RPA, businesses reduce human error, save time, and free up employees for higher-value work. Our RPA solutions are designed to integrate with existing IT systems and scale with business growth, enhancing operational efficiency.",
+    
+    "AI Security": "AI Security leverages machine learning algorithms to detect anomalies, prevent cyber threats, and secure sensitive data. Our solutions continuously monitor systems for unusual behavior, predict potential security breaches, and provide real-time alerts. AI-driven security enhances threat intelligence, reduces risk, and ensures compliance with data protection regulations, protecting both organizational and customer data.",
+    
+    "NLP Solutions": "Natural Language Processing (NLP) solutions allow computers to understand, interpret, and generate human language. We use NLP to analyze text and speech, extract insights from documents, automate customer service responses, and enable voice-controlled systems. Our NLP services improve communication, automate content processing, and support sentiment analysis, helping organizations make better decisions based on language data.",
+    
+    "Computer Vision": "Computer Vision leverages AI to interpret visual information from images and videos. Our solutions include facial recognition, object detection, quality inspection, and augmented reality applications. By automating visual tasks, businesses enhance accuracy, reduce human error, and gain valuable insights from visual data. Computer vision can also improve safety, surveillance, and operational efficiency across industries.",
+    
+    "Digital Employee Experience": "Digital Employee Experience (DEX) focuses on improving the interaction between employees and digital tools. AI enhances DEX by providing personalized support, automating tasks, and analyzing workflows to optimize productivity. By monitoring employee engagement, identifying pain points, and offering solutions, AI helps organizations create a more efficient, satisfying, and productive work environment.",
+    
+    "Prototyping Solutions": "Prototyping Solutions use AI to rapidly create, test, and iterate product concepts before full-scale development. This reduces time-to-market, minimizes costs, and validates ideas efficiently. Our AI-powered prototyping incorporates predictive analysis and simulation to anticipate challenges, ensuring products meet requirements and exceed quality standards before deployment.",
+    
+    "AI Strategy Consulting": "AI Strategy Consulting helps organizations design long-term plans to adopt AI technologies effectively. We assess current capabilities, define goals, prioritize initiatives, and create a roadmap for AI integration. Our strategic approach ensures alignment with business objectives, scalability, and measurable ROI, allowing companies to leverage AI as a core driver of innovation and growth.",
+    
+    "Cloud AI Integration": "Cloud AI Integration connects AI systems to cloud platforms for scalable, flexible, and secure operations. This enables real-time data processing, remote access, and seamless collaboration. By leveraging cloud infrastructure, businesses can deploy AI solutions faster, manage resources efficiently, and scale operations without heavy upfront investment in hardware.",
+    
+    "AI Process Optimization": "AI Process Optimization uses intelligent algorithms to streamline business operations, reduce inefficiencies, and improve workflow. By analyzing processes, identifying bottlenecks, and recommending improvements, AI helps organizations achieve faster execution, lower costs, and higher quality outputs. Continuous monitoring ensures ongoing optimization and sustained performance gains.",
+    
+    "AI Monitoring & Reporting": "AI Monitoring & Reporting tracks the performance of AI systems, processes, and business operations in real-time. Our solutions provide dashboards, alerts, and detailed reports to ensure transparency, compliance, and continuous improvement. By monitoring AI performance, organizations can make data-driven decisions, detect anomalies early, and maintain operational excellence."
+};
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        const service = card.dataset.service;
+        modalTitle.textContent = service;
+        modalDesc.textContent = descriptions[service];
+        modal.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target == modal) modal.style.display = 'none';
+});
+</script>
+
+</body>
+</html>

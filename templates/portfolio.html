@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - AI Solutions</title>
+<style>
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-family); background: var(--near-white); color: var(--primary-blue); line-height:1.6; padding-top:60px; }
+
+/* Navbar */
+.fixed-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--creamy-white);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+.fixed-navbar a { text-decoration: none; color: var(--primary-blue); font-weight: 700; padding: 6px 12px; transition: 0.3s; }
+.fixed-navbar a:hover, .fixed-navbar a.active { color: var(--secondary-blue); }
+
+/* Section */
+section { padding:80px 5%; max-width:1400px; margin:0 auto; text-align:center; }
+section h2 { font-size:3rem; font-weight:900; margin-bottom:40px; color: var(--primary-blue); }
+section h2::after { content:''; width:100px; height:5px; background: var(--primary-blue); display:block; margin:20px auto 0; border-radius:2px; }
+
+/* Portfolio Grid */
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top:40px; }
+.portfolio-item { background: #fff; border-radius:12px; overflow: hidden; box-shadow:0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; cursor:pointer; }
+.portfolio-item img { width: 100%; height: 200px; object-fit: cover; }
+.portfolio-item h3 { font-size:1.5rem; margin:15px; }
+.portfolio-item p { font-size:1rem; margin:0 15px 15px; }
+.portfolio-item:hover { transform: translateY(-5px); box-shadow:0 6px 12px rgba(0,0,0,0.15); }
+
+/* Modal */
+.modal { display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: #fff; margin: 10% auto; padding: 30px; border-radius:12px; width: 80%; max-width:700px; text-align:left; position:relative; box-shadow:0 8px 25px rgba(0,0,0,0.2); }
+.modal-content h3 { margin-bottom:15px; color:var(--primary-blue);}
+.modal-content p { font-size:1rem; line-height:1.5; color:#333;}
+.close-modal { position:absolute; top:15px; right:20px; font-size:1.5rem; font-weight:700; color:#333; cursor:pointer; transition:0.3s; }
+.close-modal:hover { color: var(--primary-blue); }
+
+/* Responsive */
+@media(max-width:992px){ .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width:600px){ .portfolio-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+    <nav class="fixed-navbar">
+        <a href="{{ url_for('landing') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('portfolio') }}" class="active">Portfolio</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('articles') }}">Articles</a>
+        <a href="{{ url_for('events') }}">Events</a>
+        <a href="{{ url_for('feedback') }}">Feedback</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        <a href="{{ url_for('login') }}">Admin Login</a>
+    </nav>
+</header>
+
+<section id="portfolio">
+    <h2>Our Portfolio</h2>
+
+    <div class="portfolio-grid">
+        <!-- Portfolio Item 1 -->
+        <div class="portfolio-item" data-title="AI Chatbot for HR" data-desc="This AI Chatbot is designed to automate HR queries, manage employee requests, track performance, and provide instant assistance to staff. It improves employee satisfaction and reduces HR workload, integrating seamlessly with company internal systems and maintaining data security.">
+            <img src="https://tse1.mm.bing.net/th/id/OIP._47pvT6Abd1JLyvoFFxqHAHaE8?pid=Api" alt="AI Chatbot for HR">
+            <h3>AI Chatbot for HR</h3>
+            <p>Automates HR queries and improves employee support.</p>
+        </div>
+
+        <!-- Portfolio Item 2 -->
+        <div class="portfolio-item" data-title="Predictive Analytics Dashboard" data-desc="This dashboard leverages AI to forecast employee performance, detect workflow bottlenecks, and provide actionable insights to management. It helps in proactive decision-making and optimizing business processes.">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.txfJYRlD2qpv6w_Af4PJMwHaJl?pid=Api" alt="Predictive Analytics Dashboard">
+            <h3>Predictive Analytics Dashboard</h3>
+            <p>Forecasts performance and workflow bottlenecks.</p>
+        </div>
+
+        <!-- Portfolio Item 3 -->
+        <div class="portfolio-item" data-title="Automated Task Scheduler" data-desc="AI-based Task Scheduler optimizes task allocation for teams by predicting workloads and assigning tasks efficiently. It reduces delays, improves productivity, and ensures that deadlines are met across projects.">
+            <img src="https://images.unsplash.com/photo-1759215524443-2bd761173bbb?w=1000&auto=format&fit=crop&q=60" alt="Automated Task Scheduler">
+            <h3>Automated Task Scheduler</h3>
+            <p>Optimizes task allocation and improves team productivity.</p>
+        </div>
+
+        <!-- Portfolio Item 4 -->
+        <div class="portfolio-item" data-title="Virtual Prototyping Tool" data-desc="This interactive AI tool allows rapid prototyping and visualization of digital products. Designers and engineers can test features, simulate workflows, and gather feedback before large-scale production, saving time and costs.">
+            <img src="https://plus.unsplash.com/premium_photo-1682140914933-f9704d7bc14f?q=80&w=1171&auto=format&fit=crop" alt="Virtual Prototyping Tool">
+            <h3>Virtual Prototyping Tool</h3>
+            <p>Rapid prototyping and visualization of digital products.</p>
+        </div>
+
+        <!-- Portfolio Item 5 -->
+        <div class="portfolio-item" data-title="AI-Powered Feedback System" data-desc="Automatically collects, analyzes, and categorizes employee feedback using AI. It identifies trends, areas of improvement, and employee sentiment, enabling management to take informed actions and improve workplace experience.">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1n3rekIa0Ys_Ns8HWOoedWqW1hFUG8oxp-gvaa59uQKOphY06r_pLBeWuzE-HTIYP3YU&usqp=CAU" alt="AI-Powered Feedback System">
+            <h3>AI-Powered Feedback System</h3>
+            <p>Analyzes employee feedback automatically.</p>
+        </div>
+
+        <!-- Portfolio Item 6 -->
+        <div class="portfolio-item" data-title="Digital Workflow Automation" data-desc="Automates repetitive business processes, streamlines operations, and reduces human error. This AI-driven workflow automation improves efficiency and ensures consistent output across departments.">
+            <img src="https://media.istockphoto.com/id/1698710873/photo/automation-software-technology-process-system.jpg?s=612x612&w=0&k=20&c=LD3dmRbyPIkD8TkmWsJDWN-gcpHSADUgFqWWqiSkvFI=" alt="Digital Workflow Automation">
+            <h3>Digital Workflow Automation</h3>
+            <p>Automates repetitive digital processes.</p>
+        </div>
+
+        <!-- Portfolio Item 7 -->
+        <div class="portfolio-item" data-title="AI Software Solutions" data-desc="Custom AI software designed to solve industry-specific challenges. It integrates seamlessly with existing systems and improves efficiency, decision-making, and overall productivity in diverse sectors.">
+            <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=1000">
+            <h3>AI Software Solutions</h3>
+            <p>Custom AI software for industry challenges.</p>
+        </div>
+
+        <!-- Portfolio Item 8 -->
+        <div class="portfolio-item" data-title="Data Analytics Project" data-desc="Analyze and visualize business data to identify trends, inefficiencies, and opportunities. AI algorithms provide actionable insights that support smarter decision-making and strategic planning.">
+            <img src="https://media.istockphoto.com/id/2154830395/photo/data-analytics-dashboard-display-business-and-financial-investment-hud-infographic-of.jpg?s=612x612&w=0&k=20&c=xhE1DylfgB5g-9JxzJEs16ZTD4hhAsB7EBx0U8L3gYU=" alt="Data Analytics Project">
+            <h3>Data Analytics Project</h3>
+            <p>Derives actionable insights from business data.</p>
+        </div>
+
+        <!-- Portfolio Item 9 -->
+        <div class="portfolio-item" data-title="AI Chatbot Development" data-desc="Custom AI chatbots for websites, apps, and internal platforms. They handle queries, provide support, and enhance customer and employee engagement efficiently.">
+            <img src="https://media.istockphoto.com/id/1933417108/photo/ai-chatbot-artificial-intelligence-concept.jpg?s=612x612&w=0&k=20&c=5Snaez5rJ6USlEYcUZBIrCb8AK6GowyDsTC8lf6vkLs=" alt="AI Chatbot Development">
+            <h3>AI Chatbot Development</h3>
+            <p>Custom chatbots for interactive engagement.</p>
+        </div>
+
+        <!-- Portfolio Item 10 -->
+        <div class="portfolio-item" data-title="AI Consulting" data-desc="Provide expert guidance for implementing AI strategies, identifying opportunities, and enhancing digital transformation. Our consulting ensures maximum ROI and technology adoption across teams.">
+            <img src="https://media.istockphoto.com/id/1435014643/photo/ai-machine-learning-robot-hand-ai-artificial-intelligence-assistance-human-touching-on-big.jpg?s=612x612&w=0&k=20&c=MlbHdhkfqetT9b9kq58EPb2x_twui75NS-dCY01nf4Q=" alt="AI Consulting">
+            <h3>AI Consulting</h3>
+            <p>Expert guidance for AI adoption.</p>
+        </div>
+
+        <!-- Portfolio Item 11 -->
+        <div class="portfolio-item" data-title="Predictive Analytics Tool" data-desc="Forecast trends, behaviors, and operational outcomes using AI models. Helps management plan proactively and avoid potential business risks.">
+            <img src="https://media.istockphoto.com/id/2173477569/photo/financial-planner-with-a-i-tools-big-data-of-business-investing-predictive-analytics-to.jpg?s=612x612&w=0&k=20&c=B7BVtp__6TKULk1x0DeueF_Fd6u3AIpVIqrhCB9WG5U=" alt="Predictive Analytics Tool">
+            <h3>Predictive Analytics Tool</h3>
+            <p>Forecast trends and behaviors using AI.</p>
+        </div>
+
+        <!-- Portfolio Item 12 -->
+        <div class="portfolio-item" data-title="AI Training Module" data-desc="Train staff and teams on AI technologies, software, and strategies to improve adoption, optimize processes, and gain competitive advantage.">
+            <img src="https://media.istockphoto.com/id/1516277094/photo/young-female-teacher-giving-a-data-science-presentation-in-a-dark-auditorium-with-projecting.jpg?s=612x612&w=0&k=20&c=NgyW23VOapSLyllIJwJnoryZEyM1JMfz1mgTKBJoCpY=">
+            <h3>AI Training Module</h3>
+            <p>Train staff on AI technologies and strategies.</p>
+        </div>
+
+        <!-- Portfolio Item 13 -->
+        <div class="portfolio-item" data-title="RPA Solutions" data-desc="Implement Robotic Process Automation for repetitive tasks, reducing manual effort, errors, and operational costs while increasing efficiency.">
+            <img src="https://media.istockphoto.com/id/1562424366/photo/rpa-robotic-process-automation.jpg?s=612x612&w=0&k=20&c=dRUQt5YywUO2NLT0dRM01F9mwV157wxr1I05HZO-Aqw=" alt="RPA Solutions">
+            <h3>RPA Solutions</h3>
+            <p>Automates repetitive tasks efficiently.</p>
+        </div>
+
+        <!-- Portfolio Item 14 -->
+        <div class="portfolio-item" data-title="AI Security System" data-desc="AI-driven security system monitors network traffic, detects threats, and prevents cyber attacks in real-time, enhancing overall organizational security.">
+            <img src="https://media.istockphoto.com/id/2222990006/photo/artificial-intelligence-machine-learning-large-language-model-ai-technology.jpg?s=612x612&w=0&k=20&c=dY6aI9ge6Rdr9oPQY2FT5rpFZe6UU4q02dD1EMgs4Sc=" alt="AI Security System">
+            <h3>AI Security System</h3>
+            <p>AI-based threat detection and monitoring.</p>
+        </div>
+
+        <!-- Portfolio Item 15 -->
+        <div class="portfolio-item" data-title="NLP Solutions" data-desc="Utilizes Natural Language Processing to analyze text, speech, and customer interactions, enabling businesses to gain insights and automate communication workflows.">
+            <img src="https://media.istockphoto.com/id/2177553606/photo/leveraging-artificial-intelligence-in-decision-making-engineer-using-laptop-for-optimization.jpg?s=612x612&w=0&k=20&c=S45NkoX__SGByp-MBiA9HoyWR9KB8prqSOj4VdFQngQ=" alt="NLP Solutions">
+            <h3>NLP Solutions</h3>
+            <p>Analyze text, speech, and customer interactions.</p>
+        </div>
+
+        <!-- Portfolio Item 16 -->
+        <div class="portfolio-item" data-title="Computer Vision" data-desc="Deploy AI-powered computer vision for inspection, image recognition, and automated workflows. Enhances accuracy and efficiency in quality control and operational monitoring.">
+            <img src="https://media.istockphoto.com/id/2012393906/photo/big-data-analysis-with-ai-technology-person-using-machine-learning-and-deep-learning-neural.jpg?s=612x612&w=0&k=20&c=x6GEnjoq6PJR8f5VdlIIGfCuJMEXO4AZZUcbgJC9_HU=" alt="Computer Vision">
+            <h3>Computer Vision</h3>
+            <p>AI-powered inspection and image recognition.</p>
+        </div>
+
+        <!-- Portfolio Item 17 -->
+        <div class="portfolio-item" data-title="Prototyping Solutions" data-desc="Rapid AI-based prototyping allows teams to test ideas, validate concepts, and iterate designs quickly before full-scale deployment, saving time and reducing development costs.">
+            <img src="https://media.istockphoto.com/id/1300792680/photo/close-up-ux-developer-and-ui-designer-use-augmented-reality-brainstorming-about-mobile-app.jpg?s=612x612&w=0&k=20&c=bJDXmsuku-Wg2dHF4cpVN0owy5AXK-i-kg6gqyFUwJg=" alt="Prototyping Solutions">
+            <h3>Prototyping Solutions</h3>
+            <p>Rapid prototyping to refine products efficiently.</p>
+        </div>
+
+        <!-- Portfolio Item 18 -->
+        <div class="portfolio-item" data-title="Cloud AI Integration" data-desc="Seamlessly integrate AI solutions with cloud platforms, enabling scalability, flexible deployment, and efficient resource management for enterprise-grade solutions.">
+            <img src="https://media.istockphoto.com/id/2169994280/photo/ai-cloud-artificial-intelligence-security-system-technology-concept.jpg?s=612x612&w=0&k=20&c=fDQ1uoiKtYTRPzYg98_6AconYNZqMa_gmZypKeV7ZOw=" alt="Cloud AI Integration">
+            <h3>Cloud AI Integration</h3>
+            <p>Integrate AI solutions with cloud platforms.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="portfolioModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h3 id="modalTitle">Title Here</h3>
+        <p id="modalDesc">Description here</p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('portfolioModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const closeModal = document.querySelector('.close-modal');
+
+document.querySelectorAll('.portfolio-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+        modal.style.display = 'block';
+        modalTitle.innerText = item.getAttribute('data-title');
+        modalDesc.innerText = item.getAttribute('data-desc');
+    });
+});
+
+closeModal.onclick = ()=>{ modal.style.display='none'; }
+window.onclick = (e)=>{ if(e.target==modal){ modal.style.display='none'; } }
+</script>
+
+</body>
+</html>

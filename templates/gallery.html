@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery - AI Solutions</title>
+<style>
+:root {
+    --primary-blue: #204A87;
+    --secondary-blue: #C3D5EB;
+    --near-white: #F5F5F5;
+    --creamy-white: #FFFBF5;
+    --font-family: 'Lato', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--font-family); background: var(--near-white); color: var(--primary-blue); padding-top:60px; }
+
+/* ---------- NAVBAR ---------- */
+.fixed-navbar {
+    position: fixed; top:0; left:0; width:100%;
+    background-color: var(--creamy-white);
+    display:flex; justify-content:center; gap:25px;
+    padding:15px 0; box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    z-index:1000;
+}
+.fixed-navbar a { text-decoration:none; color:var(--primary-blue); font-weight:700; padding:6px 12px; transition:0.3s; }
+.fixed-navbar a:hover, .fixed-navbar a.active { color:var(--secondary-blue); }
+
+/* ---------- SECTION ---------- */
+section { padding:80px 5%; max-width:1400px; margin:0 auto; text-align:center; }
+section h2 { font-size:3rem; font-weight:900; margin-bottom:40px; color: var(--primary-blue); }
+section h2::after { content:''; width:100px; height:5px; background: var(--primary-blue); display:block; margin:20px auto 0; border-radius:2px; }
+
+/* ---------- EVENT GRID ---------- */
+.event { margin-bottom:60px; }
+.event h3 { font-size:2rem; margin-bottom:20px; color: var(--primary-blue); }
+.event-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:10px; }
+.event-grid img { width:100%; height:150px; object-fit:cover; border-radius:8px; transition:0.3s; }
+.event-grid img:hover { transform: scale(1.05); }
+
+/* ---------- SEE MORE ---------- */
+.see-more { display:inline-block; padding:10px 25px; background: var(--primary-blue); color:#FFFBF5; font-weight:700; border-radius:6px; text-decoration:none; margin-top:10px; transition:0.3s; }
+.see-more:hover { background: var(--secondary-blue); color: var(--primary-blue); transform: translateY(-2px); }
+
+/* ---------- MODAL ---------- */
+.modal { display:none; position:fixed; z-index:2000; left:0; top:0; width:100%; height:100%; background: rgba(0,0,0,0.85); justify-content:center; align-items:center; padding:20px; overflow:auto; }
+.modal-content { background:#fff; border-radius:12px; max-width:1200px; width:95%; padding:30px; position:relative; text-align:center; }
+.modal-content h3 { margin-bottom:20px; font-size:2.2rem; }
+.modal-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:15px; }
+.modal-grid img { width:100%; height:250px; object-fit:cover; border-radius:8px; }
+.close-btn { position:absolute; top:15px; right:20px; font-size:2rem; font-weight:700; color:#204A87; cursor:pointer; }
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1200px){ .modal-grid { grid-template-columns:repeat(4,1fr); } }
+@media(max-width:992px){ .event-grid { grid-template-columns:repeat(2,1fr); } .modal-grid { grid-template-columns:repeat(3,1fr); } }
+@media(max-width:600px){ .event-grid, .modal-grid { grid-template-columns:1fr; } .modal-grid img { height:200px; } }
+</style>
+</head>
+<body>
+
+<header>
+<nav class="fixed-navbar">
+    <a href="{{ url_for('landing') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('services') }}">Services</a>
+    <a href="{{ url_for('portfolio') }}">Portfolio</a>
+    <a href="{{ url_for('gallery') }}" class="active">Gallery</a>
+    <a href="{{ url_for('articles') }}">Articles</a>
+    <a href="{{ url_for('events') }}">Events</a>
+    <a href="{{ url_for('feedback') }}">Feedback</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <a href="{{ url_for('login') }}">Admin Login</a>
+</nav>
+</header>
+
+<section id="gallery">
+<h2>Event Gallery</h2>
+
+<!-- ===== EVENT 1: TEAM BUILDING ===== -->
+<div class="event" data-images='[
+"https://media.istockphoto.com/id/2162185473/photo/teamwork.jpg?s=612x612&w=0&k=20&c=jIeEYCch80GIEHUxJ8NM4XwdW9DQ9wHqqMqLPRFUwdc=",
+"https://media.istockphoto.com/id/2192946148/photo/corporate-team-celebrating-success-with-high-fives-during-a-team-building-event-in-a-modern.jpg?s=612x612&w=0&k=20&c=WWLXV-92_W10Xf5VxVKhLnt1bW4IpJlcSG2FUEKbK78=",
+"https://media.istockphoto.com/id/2219610339/photo/group-of-colleagues-in-an-introduction-session-showcasing-unity.jpg?s=612x612&w=0&k=20&c=1n7p5qZnqcXpEW4iuvNTgUK1MaZiMTfHN0pp4x-piLw=",
+"https://media.istockphoto.com/id/2175417368/photo/group-of-multi-ethnic-business-man-woman-talk-and-laugh-together-at-corporate-office-casual.jpg?s=612x612&w=0&k=20&c=uWnp5cm5mWbNUPoZO5nJerDosWSLi73_PY1RNDprhX8=",
+"https://media.istockphoto.com/id/1338614615/photo/teambuilding-game-for-group-of-people-for-getting-team-spirit-and-increase-friendship-for.jpg?s=612x612&w=0&k=20&c=Ig7lC9Tj7MsDldwO2J-tQjQLsa9jN2bCppTYxp0ULTk=",
+"https://media.istockphoto.com/id/1413790000/photo/colleagues-writing-with-felt-tip-pens-on-paper.jpg?s=612x612&w=0&k=20&c=Ol4pHK94qh0opJgEkrgBASDHfjS81sM6_iXvk1B1iV0=",
+"https://media.istockphoto.com/id/127825130/photo/people-holding-hula-hoops-in-circle.jpg?s=612x612&w=0&k=20&c=yvHSvT4NZbTPpykFf2JZCBwyygHP4cDsSq6nNavCHq0=",
+"https://media.istockphoto.com/id/1446478773/photo/business-people-are-talking-together-during-a-teambuilding-event-in-a-luxury-restaurant.jpg?s=612x612&w=0&k=20&c=5TFUxQ-_opIp6SUWPbuDOItFH-RQAg9tJfxNGYjfsG8=",
+"https://media.istockphoto.com/id/1357158379/photo/a-group-of-young-business-people-is-enjoying-team-building-games-during-a-break-at-work.jpg?s=612x612&w=0&k=20&c=QDpi2gHOplDxSsJ-c5LuZFhBoMfcocbof2a8qX8oTkU=",
+"https://media.istockphoto.com/id/2189040077/photo/composite-photo-poster-trend-art-collage-of-hands-hold-together-high-five-support-unity.jpg?s=612x612&w=0&k=20&c=L-UUl40bHgerMzn7fNe_TTR7N8fKFKNHzM640gt7iE0="
+]'>
+<h3>Team Building</h3>
+<div class="event-grid">
+<img src="https://media.istockphoto.com/id/1273173237/photo/group-photo-of-young-happy-volunteers-outdoors.jpg?s=612x612&w=0&k=20&c=mXBTCfx8QwWLIoOzE6zw6PDRvqZ8O3ZIBGpA53alv8Y=" alt="">
+<img src="https://media.istockphoto.com/id/2204842716/photo/diverse-group-of-business-professionals-applauding-and-celebrating-a-woman-in-a-corporate.jpg?s=612x612&w=0&k=20&c=OXCQJwhi6cDo4c_NK-y_SBpjFXB5zX81OWLohnEfehE=" alt="">
+<img src="https://media.istockphoto.com/id/2207341851/photo/successful-business-team.jpg?s=612x612&w=0&k=20&c=50dB3BzNQfj8StvoIB0zs7nlt_6eHtkhZMciM8zy5hQ=" alt="">
+<img src="https://media.istockphoto.com/id/2190572429/photo/group-of-women-collaborating-in-a-professional-business-environment.jpg?s=612x612&w=0&k=20&c=8uknrODZhsD9sigzj6SdhRMyWUaC6szlLMJ8lZThvzk=" alt="">
+<img src="https://media.istockphoto.com/id/1426874794/photo/multi-ethnic-young-people-team-hugging-together-outside-international-community-of-students.jpg?s=612x612&w=0&k=20&c=TvXFXJClKALH_9a062kH8rUTvnYY2nZ3oNEp7r7RwE0=" alt="">
+<img src="https://media.istockphoto.com/id/910506822/photo/paddling-a-raft.jpg?s=612x612&w=0&k=20&c=KxjSdL5sf7i-aAdO-iyMkC9ofIuZHJuey8Xbzr5EQ1I=" alt="">
+</div>
+<a href="#" class="see-more">See More</a>
+</div>
+
+<!-- ===== EVENT 2: AI WORKSHOP ===== -->
+<div class="event" data-images='[
+"https://media.istockphoto.com/id/1611829659/photo/machine-learning.jpg?s=612x612&w=0&k=20&c=ZS2eH5t7qA2ULZntRwnGttA13bQpfx0oFVNssGtQ-6A=",
+"https://media.istockphoto.com/id/2224034540/photo/black-male-business-leader-presenting-ai-data-with-graph-and-chart-in-office-team-business.jpg?s=612x612&w=0&k=20&c=TgZRi_ApLoUUFPMmUvWNBzsxdMEgUJnZ6_dXeJVO7Es=",
+"https://media.istockphoto.com/id/1488633919/photo/teacher-in-adult-education-class.jpg?s=612x612&w=0&k=20&c=YDxe3-z5NVnyqHkJl6e3O-BhGX0UgbMsSxfi3E8x-nw=",
+"https://images.unsplash.com/photo-1593642634367-d91a135587b5?w=800",
+"https://media.istockphoto.com/id/2166408656/photo/group-asia-female-software-developer-mentor-leader-manager-talk-strategy-plan-to-executive.jpg?s=612x612&w=0&k=20&c=QLc8SXUQyXjM65n73ls3_x1y0uYfgOhdG2-Tvr05yx0=",
+"https://media.istockphoto.com/id/2172166279/photo/a-seminar-and-workshop-on-coding-to-enhance-system-efficiency.jpg?s=612x612&w=0&k=20&c=svdCSb6iVhz2uQZkumCDFo8_UrXqDg8Qvk4lhkxwAb0=",
+"https://media.istockphoto.com/id/1348130740/photo/teacher-in-a-stem-class-at-the-lab-developing-a-robotic-arm.jpg?s=612x612&w=0&k=20&c=ZrThKGkFSDKU3PuBZpuCgHud5A5nFYbq8j_Cq3VMgxs=",
+"https://media.istockphoto.com/id/2156390491/photo/hispanic-latin-american-software-engineer-developer-use-laptop-computer-program-coding.jpg?s=612x612&w=0&k=20&c=fB8tQFpHI5FE14gEu6T6KgpWenpq6Dp2jrQNJtWdjpc=",
+"https://media.istockphoto.com/id/1365548958/photo/business-meeting-with-a-humanoid-robot.jpg?s=612x612&w=0&k=20&c=l6ZjiGWEZcmYTmtv9uWvLlT5QetjxaJelzbAQpntLx8=",
+"https://media.istockphoto.com/id/2166183185/photo/artificial-intelligence-developer-team-meeting-at-night.jpg?s=612x612&w=0&k=20&c=HzziIkRMk_2eiJI81DoWAqlmKTEv0c94f7cIOXh7S2I="
+]'>
+<h3>AI Workshop</h3>
+<div class="event-grid">
+<img src="https://media.istockphoto.com/id/2193842031/photo/colleagues-talking-about-ai.jpg?s=612x612&w=0&k=20&c=0AxvlBxf4hPTOPbwTsy1BVEz6FQ02ZLEb86sH9t8uNk=" alt="">
+<img src="https://media.istockphoto.com/id/2193841984/photo/portrait-of-a-japanese-woman-talking-on-an-ai-panel-discussion.jpg?s=612x612&w=0&k=20&c=Pfq3bX0Bjeq2eYo3j1GZKZarTebK9skvjgWAq-jEDyA=" alt="">
+<img src="https://media.istockphoto.com/id/2166183185/photo/artificial-intelligence-developer-team-meeting-at-night.jpg?s=612x612&w=0&k=20&c=HzziIkRMk_2eiJI81DoWAqlmKTEv0c94f7cIOXh7S2I=" alt="">
+<img src="https://media.istockphoto.com/id/1516287974/photo/young-university-professor-explaining-the-importance-of-artificial-intelligence-to-a-group-of.jpg?s=612x612&w=0&k=20&c=DQhH3o78S0UkRSI_90GlPWcMuf-Dy8ygi1bDZNm5ySc=" alt="">
+<img src="https://media.istockphoto.com/id/2220803670/photo/mid-adult-businesswoman-doing-ai-presentation-to-team-in-the-modern-office.jpg?s=612x612&w=0&k=20&c=Y-anH4aKC475ktDlLvp_StccyGjxx1ZP_GEfTkQEteE=" alt="">
+<img src="https://media.istockphoto.com/id/1365548958/photo/business-meeting-with-a-humanoid-robot.jpg?s=612x612&w=0&k=20&c=l6ZjiGWEZcmYTmtv9uWvLlT5QetjxaJelzbAQpntLx8=" alt="">
+</div>
+<a href="#" class="see-more">See More</a>
+</div>
+
+<!-- ===== EVENT 3: PRODUCT LAUNCH ===== -->
+<div class="event" data-images='[
+"https://images.unsplash.com/photo-1581090700227-9f3f0a1f4f59?w=800",
+"https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800",
+"https://images.unsplash.com/photo-1526378722171-32a00e8d26a7?w=800",
+"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800",
+"https://images.unsplash.com/photo-1593642634367-d91a135587b5?w=800",
+"https://images.unsplash.com/photo-1581091012184-f1e9ec7b192f?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800"
+]'>
+<h3>Product Launch</h3>
+<div class="event-grid">
+<img src="https://media.istockphoto.com/id/2201598683/photo/ai-e-commerce-concept-artificial-intelligence-service-tools-for-ecommerce-digital-marketing.jpg?s=612x612&w=0&k=20&c=_dR5L1luChFB893N-M_IT36hAy2opxygZ5VydHjh9uk=" alt="">
+<img src="https://media.istockphoto.com/id/2214984163/vector/a-humanoid-robot-with-artificial-intelligence-or-ai-an-anthropomorphic-robot-or-cyborg-is.jpg?s=612x612&w=0&k=20&c=zWmVWgtrKgOjRdiRcxAWvGzS5BGu68k_TVSx0DyZ0y0=" alt="">
+<img src="https://media.istockphoto.com/id/1488640232/photo/engineering-tablet-and-people-in-automation-lab-with-machine-for-analysis-research-and.jpg?s=612x612&w=0&k=20&c=0sq5Av7w-ffMcxIFuJvnukp7d1cwyl86bGO6PV6kgNI=" alt="">
+<img src="https://media.istockphoto.com/id/2007649742/photo/robotic-arm-loads-an-autonomous-intralogistics-robot-carrying-a-parcel.jpg?s=612x612&w=0&k=20&c=gb0l0dIsaMuOOcr5Td0o4Extb6gfRXVPwIVkiRj2jJc=" alt="">
+<img src="https://media.istockphoto.com/id/1585193484/vector/artificial-intelligence-in-e-commerce-transforming-online-shopping-experiences.jpg?s=612x612&w=0&k=20&c=SZsCteOOxv3598nxsaWtArfbd42923MjatVAVMDMOj4=" alt="">
+<img src="https://media.istockphoto.com/id/2186170868/photo/asian-female-designer-uses-a-vfx-hologram-screen-to-create-a-3d-shoe-design-in-a-graphical.jpg?s=612x612&w=0&k=20&c=LErhM5qMIcvy4VZo3TUu7l2bhr8YpI30c_VHWkhYjGM=" alt="">
+</div>
+<a href="#" class="see-more">See More</a>
+</div>
+
+<!-- ===== EVENT 4: TECH EXPO ===== -->
+<div class="event" data-images='[
+"https://images.unsplash.com/photo-1593642634367-d91a135587b5?w=800",
+"https://images.unsplash.com/photo-1581091012184-f1e9ec7b192f?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800",
+"https://images.unsplash.com/photo-1526378722171-32a00e8d26a7?w=800",
+"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800",
+"https://images.unsplash.com/photo-1581090700227-9f3f0a1f4f59?w=800",
+"https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800"
+]'>
+<h3>Tech Expo</h3>
+<div class="event-grid">
+<img src="https://media.istockphoto.com/id/2180004970/photo/ai-ethics-and-interview-with-business-people-at-seminar-for-networking-industry-panel-and.jpg?s=612x612&w=0&k=20&c=zPAHUmv3PICvIMR3KBSFJIJXGpqFbULVzeIWuDE5Xz0=" alt="">
+<img src="https://media.istockphoto.com/id/1483272796/photo/seminar-coding-talking.jpg?s=612x612&w=0&k=20&c=1T4WVOI_RzPaQBAyC1z02hR0cycAp2RgbAS2_EoifnE=" alt="">
+<img src="https://media.istockphoto.com/id/1487255881/photo/let-me-scan-to-register-first.jpg?s=612x612&w=0&k=20&c=n5QeNiDPdpEsmJmvqF-lQsddYQA22tQFXWa4w8BD6pE=" alt="">
+<img src="https://media.istockphoto.com/id/1127165252/photo/business-people-at-a-conference-event.jpg?s=612x612&w=0&k=20&c=hckdeFMp8U1eNo0flEH2Ws-k_Qdbswk_QgtqAlKrDYA=" alt="">
+<img src="https://media.istockphoto.com/id/1127163555/photo/business-people-at-a-conference-event.jpg?s=612x612&w=0&k=20&c=N9UO3KF9Yy5Ct23jGGy1zqfWqp3JcEcHFgkVwnzqIEk=" alt="">
+<img src="https://media.istockphoto.com/id/1641611860/photo/asian-event-participants-guest-registering-at-reception-desk-attending-business-conference.jpg?s=612x612&w=0&k=20&c=suLLGgLOKgA0-dUOKzarYlph4aznpZFASL1c8iYK234=" alt="">
+</div>
+<a href="#" class="see-more">See More</a>
+</div>
+
+<!-- ===== EVENT 5: HACKATHON ===== -->
+<div class="event" data-images='[
+"https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800",
+"https://images.unsplash.com/photo-1526378722171-32a00e8d26a7?w=800",
+"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800",
+"https://images.unsplash.com/photo-1581090700227-9f3f0a1f4f59?w=800",
+"https://images.unsplash.com/photo-1593642634367-d91a135587b5?w=800",
+"https://images.unsplash.com/photo-1581091012184-f1e9ec7b192f?w=800",
+"https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800",
+"https://images.unsplash.com/photo-1564866657310-4b81e07f28e5?w=800"
+]'>
+<h3>Hackathon</h3>
+<div class="event-grid">
+<img src="https://media.istockphoto.com/id/1788132806/photo/startup-co-working-space.jpg?s=612x612&w=0&k=20&c=5b3pbg4fEM_mG_Qi0iOPc27t-6HP2g2Lh28XTYYfOq8=" alt="">
+<img src="https://media.istockphoto.com/id/689291632/photo/computer-programmer-working-at-home-on-complex-algorithms.jpg?s=612x612&w=0&k=20&c=amOIQek0G4BDIuANGzAMmzFbPXcy2OWg3eVgXYuD_Ik=" alt="">
+<img src="https://media.istockphoto.com/id/1003565204/video/man-leading-meeting-motivating-hackers-coding-for-charity.avif?s=640x640&k=20&c=d_h0f01yFnb5TW6_YTVNaxRG75cv8NuyfNed6WcPZWY=" alt="">
+<img src="https://media.istockphoto.com/id/2218422313/photo/young-team-collaborating-with-mobile-devices-in-dark-room-with-digital-code-projection.jpg?s=612x612&w=0&k=20&c=H66nYHB3cv5iG4rZ2F2B1X69VCpzcVkAkxBSUL0NdzI=" alt="">
+<img src="https://media.istockphoto.com/id/2042368948/photo/young-programmers-working-on-a-new-project-for-a-start-up-business.jpg?s=612x612&w=0&k=20&c=1VpqzGgk5PIbuJoP6XnNIHeHBro38H_vfKI5HFHilaM=" alt="">
+<img src="https://media.istockphoto.com/id/1489793094/photo/group-of-employees-colleagues-at-business-conference-meeting-sitting-at-table-and-discussing.jpg?s=612x612&w=0&k=20&c=mjhuskx6UjmxPQ6mYXDKe67lcU4c8_NbSwUMWRMw44s=" alt="">
+</div>
+<a href="#" class="see-more">See More</a>
+</div>
+
+</section>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+<div class="modal-content">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <div class="modal-grid" id="modalGrid"></div>
+</div>
+</div>
+
+<script>
+const seeButtons = document.querySelectorAll('.see-more');
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalGrid = document.getElementById('modalGrid');
+const closeBtn = document.getElementById('closeBtn');
+
+seeButtons.forEach(btn => {
+    btn.addEventListener('click', e => {
+        e.preventDefault();
+        const eventDiv = btn.closest('.event');
+        const images = JSON.parse(eventDiv.dataset.images);
+        modalTitle.textContent = eventDiv.querySelector('h3').textContent;
+        modalGrid.innerHTML = '';
+        images.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            modalGrid.appendChild(img);
+        });
+        modal.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', () => modal.style.display = 'none');
+window.addEventListener('click', e => { if(e.target == modal) modal.style.display = 'none'; });
+</script>
+
+</body>
+</html>
